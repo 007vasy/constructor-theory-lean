@@ -8,7 +8,7 @@ each paper fits a Lean formalization of constructor theory itself, not by
 scientific importance alone. Sources were checked on 21 November 2026
 (Australia/Melbourne).
 
-## Milestone 1 — Core vocabulary (in progress)
+## Milestone 1 — Core vocabulary (merged)
 
 Define the basic language of constructor theory in Lean 4, with a mapping table
 from each definition and axiom to the sentence in the Deutsch–Marletto papers
@@ -16,11 +16,10 @@ it encodes:
 
 - substrate, attribute, task, constructor
 - possible versus impossible
-- a composition theorem for possible tasks
+- the composition principles for possible tasks (hypotheses, not theorems)
 - README, NOTES, and the mapping table
 
-A coding agent is working on this on a branch. It has not yet been merged to
-`main`.
+Merged to `main`.
 
 ## After milestone 1 — paper queue
 
@@ -95,7 +94,8 @@ A coding agent is working on this on a branch. It has not yet been merged to
 See `docs/formalisation-gap/CLOSING_THE_GAP.md`. Done: breakdown schema, finite
 distinguishability ⇔ discreteness for deterministic theories, two-qubit superinformation,
 Planck factor (`ClosingTheGap.lean`); law 23 magic square (`MagicSquare.lean`); FD from a
-quantum speed limit, constant 1 (`SpeedLimit.lean`); identical-particle refutation attempt
+quantum speed limit, constant 1 (`SpeedLimit.lean`; a rate bound on orthogonal transitions,
+not yet FD inside a `Theory`, see `docs/reviews/2026-12-gemini-adversarial.md`); identical-particle refutation attempt
 (`IdenticalParticles.lean`, verdict in §6.3). Next:
 
 - Spin–statistics in constructor-theoretic terms (can forbidden task (c) and its sign be
@@ -108,8 +108,7 @@ quantum speed limit, constant 1 (`SpeedLimit.lean`); identical-particle refutati
 Source: Venkatesa Chandrasekaran, *An algebraic quantization of gravity from the null cone*,
 [arXiv:2611.34924](https://arxiv.org/abs/2611.34924) (23 Nov 2026). Full CT restatement:
 [`docs/reformulations/null-cone-quantization-CT.md`](docs/reformulations/null-cone-quantization-CT.md).
-**Depends on PR #6** (branch `next-steps`: `SpeedLimit.lean`, `orthogonal_family_finite`), which is
-not yet on `main`.
+Builds on `SpeedLimit.lean` (`orthogonal_family_finite`, merged in PR #6).
 
 - **Candidate law L-NC1.** For a macroscopic causal diamond `D` whose gravitational clock reading
   is at most `ℓ` (in D&M terms: whose light-ray timer has halted by a timer of class `C_ℓ`),

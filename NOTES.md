@@ -179,9 +179,11 @@ composition, the transpose laws, and “a subtask of a possible task is
 possible” are short and match the way the papers argue. Separating the
 algebra (`Algebra.lean`) from possibility (`Possibility.lean`) made the
 status of the composition principles obvious: they are extra assumptions,
-and the countermodels show they are independent. Mathlib’s `Set` library
-was the right dependency. The project does not need anything heavier from
-Mathlib yet.
+and the countermodels show that neither follows from the task algebra. They
+do not show the two principles are independent of each other: `serialBreak`
+also fails parallel composition, and `parallelBreak` is not shown to satisfy
+serial composition (review, Dec 2026). Mathlib’s `Set` library was the right
+dependency for milestone 1; later modules use more of Mathlib.
 
 ## What was awkward
 

@@ -106,7 +106,13 @@ def shell {S : Substrate} (E : S → ℝ) (e : ℝ) : Set S :=
   {s | E s ≤ e}
 
 /-- **Finite distinguishability (FD) on a substrate.** Below every energy bound `e`, every
-perfectly distinguishable family of non-empty attributes is finite, with a uniform bound `N`. -/
+perfectly distinguishable family of non-empty attributes is finite, with a uniform bound `N`.
+
+**Caveat (review, Dec 2026).** `PerfectlyDistinguishes` asks only for disjoint output *sets*, not
+for an information variable or orthogonality. So any theory containing the identity "distinguishes"
+every disjoint family, and the isometric qubit theory fails FD for every energy function
+(`ConstructorTheory.Review.isometric_not_FDOn_qubit`). FD as defined here is a property of
+deterministic theories (`functional_fd_iff_finite_shells`), not yet of quantum ones. -/
 def FDOn (Θ : Theory) (S : Substrate) (E : S → ℝ) : Prop :=
   ∀ e : ℝ, ∃ N : ℕ, ∀ (ι : Type) (x : ι → Attribute S),
     (∀ i, (x i).Nonempty) → (∀ i, x i ⊆ shell E e) → PerfectlyDistinguishes Θ x →
@@ -284,8 +290,9 @@ noncomputable def stdIp (S : Substrate) : S → S → ℂ := by
 theorem stdIp_qubit2 (v w : Qubit2) : stdIp Qubit2 v w = ip v w := by
   simp [stdIp]
 
-/-- **The computational basis is an information variable**: CNOT clones `{|0⟩, |1⟩}` onto the
-blank `|0⟩`. -/
+/-- **The computational basis satisfies the cloning clause**: CNOT clones `{|0⟩, |1⟩}` onto the
+blank `|0⟩`. Permutations (the other half of a Deutsch–Marletto information variable) are not
+checked here. -/
 theorem qubit_basis_clone_possible :
     (isometric stdIp).Possible (qcloneTask {ket0, ket1} ket0) := by
   refine ⟨⟨cnot, fun a b => by rw [stdIp_qubit2, stdIp_qubit2, ip_cnot]⟩, ?_⟩
@@ -395,7 +402,7 @@ theorem ip_rotCloner (v w : Qubit2) : ip (rotCloner v) (rotCloner w) = ip v w :=
   rw [ip_mulVec_of_unitary (kron_unitary rot_unitary rot_unitary), ip_cnot,
     ip_mulVec_of_unitary (kron_unitary rotT_unitary (by simp))]
 
-/-- **The rotated basis `{φ, φ⊥}` is also an information variable** (same blank `|0⟩`). -/
+/-- **The rotated basis `{φ, φ⊥}` also satisfies the cloning clause** (same blank `|0⟩`). -/
 theorem qubit_rotated_clone_possible :
     (isometric stdIp).Possible (qcloneTask {ketφ, ketφperp} ket0) := by
   refine ⟨⟨rotCloner, fun a b => by rw [stdIp_qubit2, stdIp_qubit2, ip_rotCloner]⟩, ?_⟩
@@ -414,14 +421,23 @@ theorem qcloneTask_mono {ψs ψs' : Set (Fin 2 → ℂ)} (h : ψs ⊆ ψs') (b :
 
 /-- A two-qubit superinformation medium, in the sense of Deutsch–Marletto (simplified to the
 cloning clause): two variables `X`, `Y` of sharp qubit states that can each be cloned onto the
-same blank, whose union cannot. -/
+same blank, whose union cannot.
+
+**Caveat (review, Dec 2026).** The blank `b` is unconstrained, so with `b = 0` even the
+deterministic theory satisfies this predicate
+(`ConstructorTheory.Review.functional_isQubitSuperinformation`). States are vectors, not rays, so
+global phases are physically distinct here (`Review.qclone_global_phase_impossible`). A faithful
+version needs `ip b b = 1`, permutations, and states up to phase. -/
 def IsQubitSuperinformation (Θ : Theory) : Prop :=
   ∃ (X Y : Set (Fin 2 → ℂ)) (b : Fin 2 → ℂ),
     Θ.Possible (qcloneTask X b) ∧ Θ.Possible (qcloneTask Y b) ∧ Θ.Impossible (qcloneTask (X ∪ Y) b)
 
 /-- **The isometric (quantum) qubit theory is a superinformation theory**: `{|0⟩, |1⟩}` and
-`{φ, φ⊥}` are both information variables, and their union is not. Contrast
-`functional_no_superinformation`: the deterministic theory has none. -/
+`{φ, φ⊥}` can each be cloned onto `|0⟩`, and their union cannot. Note that
+`functional_no_superinformation` is about the different predicate `IsSuperinformationMedium`;
+`IsQubitSuperinformation` itself also holds for the deterministic theory
+(`Review.functional_isQubitSuperinformation`), so this theorem is not yet a quantum/classical
+separation. -/
 theorem qubit_superinformation : IsQubitSuperinformation (isometric stdIp) :=
   ⟨{ket0, ket1}, {ketφ, ketφperp}, ket0, qubit_basis_clone_possible, qubit_rotated_clone_possible,
     Impossible.of_subtask qubit_nonorthogonal_clone_impossible
@@ -437,7 +453,9 @@ For a mode of frequency `ω` at temperature `T`, a ladder of quanta `ħω` gives
 `k_B T · x / (eˣ - 1)` with `x = ħω / k_B T` (Planck 1900; standard derivation, not redone here).
 Equipartition says `k_B T` for every mode. The factor below is the ratio. It never exceeds 1
 (equipartition is the ceiling, approached as `x → 0`) and it tends to 0 for high-frequency
-modes: they freeze out, which removes the ultraviolet catastrophe. -/
+modes: they freeze out. Only `planckFactor ≤ 1` and the limit `0` at infinity are proved. Removing
+the ultraviolet catastrophe needs `x² · planckFactor x` to be integrable (true, because the decay
+is exponential), and that is not proved here; nor is the limit `1` as `x → 0`. -/
 
 open Filter Topology
 

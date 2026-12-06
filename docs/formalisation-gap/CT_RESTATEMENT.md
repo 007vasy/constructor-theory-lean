@@ -1,9 +1,9 @@
-# The formalisation gap: the 22 laws restated in constructor theory
+# The formalisation gap: the 23 laws restated in constructor theory
 
 > "Ok research papers around re-stating laws in constructor theory and try to re-state the above
 > one as well" (Ben)
 
-Sources are in [`CT_LITERATURE.md`](CT_LITERATURE.md). The q-number restatements of the same 22
+Sources are in [`CT_LITERATURE.md`](CT_LITERATURE.md). The q-number restatements of the same 23
 laws are in [`QNUMBER.md`](QNUMBER.md), and the argument they serve is in [`THESIS.md`](THESIS.md).
 
 ## What a constructor-theoretic restatement is
@@ -69,7 +69,7 @@ plugged in. **No row keeps its full quantitative law inside CT alone.**
 
 ## The honest bottom line
 
-1. **CT restates the qualitative core of 10 of the 22 laws** (7 Published + 3 Derived). These are
+1. **CT restates the qualitative core of 11 of the 23 laws** (7 Published + 4 Derived). These are
    exactly the rows whose breakdown pattern is *joint sharpness*, *universal
    distinguishability/copying* or *local realism* (P2, P4, P3 in `PATTERN.md`), plus row 16 via
    the toy P6 droplet theorem. In those rows the
@@ -109,7 +109,7 @@ breaking down at the quantum level suggests that the mathematical description is
 | Theorem | Row(s) | Statement |
 |---|---|---|
 | `functional_every_variable_info` | 22 | In the deterministic (classical) theory, every variable is an information variable: copying is always possible |
-| `functional_no_superinformation` | 1, 19, 21, 22 | The deterministic theory has no superinformation medium. Superinformation, and so no-cloning and complementarity, needs non-classical constructors |
+| `functional_no_superinformation` | 22 | The deterministic theory has no superinformation medium (`IsSuperinformationMedium`). `functional` allows every map, including irreversible copying, so this is the all-maps toy, not Hamiltonian mechanics. It does not by itself show that no-cloning and complementarity (rows 1, 19, 21) need non-classical constructors |
 | `conserved_change_impossible`, `conserved_change_impossible_both` | 4–7 (principle VIII ingredient) | In a toy thermodynamic theory whose constructors conserve U, changing U is impossible in both directions (perpetual motion of the first kind) |
 | `monotone_decrease_impossible` | 14, 15 | Decreasing an entropy-like monotone is impossible (a law of impotence) |
 | `irreversible_of`, `thermo_irreversible_example` | 15 | A task can be possible while its transpose is impossible. A two-state example shows this is not vacuous |

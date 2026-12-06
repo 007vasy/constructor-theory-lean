@@ -34,8 +34,10 @@ energy. We take the standard quantum criterion as the modelling definition: pure
    `|e^{iθ} - 1| ≤ |θ|`.
 3. **Counting** (`orthogonal_steps_le`). If a trajectory passes through `m + 1` states, each
    orthogonal to the previous one, within elapsed time `T`, then `m ≤ ⟨E⟩ T`. So the number of
-   perfectly distinguishable steps per unit time is bounded by the energy: FD "per action",
-   derived, not postulated.
+   orthogonal *transitions* per unit time is bounded by the energy (a rate bound, in the style
+   of Margolus–Levitin and Lloyd). Only adjacent states need be orthogonal, so this does not
+   bound the number of distinct distinguishable states (a qubit can flip back and forth). It is
+   stated for vectors in `Fin n → ℂ`, not for a constructor-theoretic `Theory`.
 
 The diagonal form of the dynamics is general in finite dimension by the spectral theorem; we
 write it in the energy eigenbasis rather than proving that step. No `sorry`, no new axioms.

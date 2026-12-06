@@ -123,7 +123,7 @@ overstated, or a design choice already disclosed), **rejected** (wrong).
 
 ## On the second model
 
-Gemini 4 Neon found the two most important issues (1 and 2) that the November reviews and the
-swarm red-team lane had not reported, and both are now proved. About a third of its findings
+Gemini 4 Neon found two critical issues (1 and 2) that were not recorded anywhere in the
+repository before this review, and both are now proved in Lean. About a third of its findings
 were overstated, misread disclosed choices, or were wrong (items 15–23). It should keep being
 used as an adversarial reviewer with verification, not as an authority.

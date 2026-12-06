@@ -15,6 +15,7 @@ public import ConstructorTheory.CTRestatement
 public import ConstructorTheory.ClosingTheGap
 public import ConstructorTheory.MagicSquare
 public import ConstructorTheory.SpeedLimit
+public import ConstructorTheory.NullCone
 public import ConstructorTheory.IdenticalParticles
 
 /-!

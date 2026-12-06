@@ -10,6 +10,11 @@ Chiara Marletto, *Constructor theory of time*,
 conditions (8), (9) and (10) are cited as "D&M (8)" and so on. Read in full (§§1–9) from the arXiv
 version.
 
+> **Superseded (6 Dec 2026).** See [`null-cone-quantization-CT-v2.md`](null-cone-quantization-CT-v2.md),
+> which uses arXiv **v3** (3 Dec 2026). This note was written against **v1**; its equation,
+> footnote and figure numbers are v1 numbers (v2 §8 maps them). `SpeedLimit.lean` has since
+> merged, and the Lean sketch of §7 now lives, with full proofs, in `ConstructorTheory/NullCone.lean`.
+
 **Dependency.** §6 and §7 use `SpeedLimit.orthogonal_family_finite` from `SpeedLimit.lean`. That
 file is on branch `next-steps` ([PR #6](https://github.com/007vasy/constructor-theory-lean/pull/6))
 and is **not yet on `main`**. They also use `FDOn` and `PerfectlyDistinguishes` from

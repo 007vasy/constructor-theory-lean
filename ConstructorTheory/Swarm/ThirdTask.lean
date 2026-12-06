@@ -27,7 +27,12 @@ deterministic theory `functional`. It holds because `Sym2` identifies a pair wit
 (`Sym2.eq_swap`), which is the symmetrisation postulate already in the repo, not a derivation
 of T3. Tier T5 for `ThirdForbiddenTask`. Tier T2 for the sanity lemma, with that caveat.
 
-Not imported from `ConstructorTheory.lean`; the steward batches index imports.
+Imported from `ConstructorTheory.lean` since the December 2026 review.
+
+**Caveat (review, Dec 2026).** `ThirdForbiddenTask` has no non-degeneracy clause: any constant
+presentation satisfies it (`ConstructorTheory.Review.thirdForbiddenTask_const`). A faithful T3
+must also say that configurations *not* related by a permutation stay distinguishable, and
+`Sym2` only covers `n = 2` (unordered pairs, with no boson/fermion sign).
 -/
 
 @[expose] public section
@@ -50,8 +55,9 @@ def permute {n : ℕ} (σ : Equiv.Perm (Fin n)) (v : Config α n) : Config α n 
 
 /-- How a substrate `S` receives labelled configurations of `n` particles of species `α`.
 
-This is the only map from labels to states. Identical particles are a presentation for which
-T3 holds, not a separate kind of type.
+This is the only map from labels to states. Identical particles are meant to be a presentation
+for which T3 holds, not a separate kind of type. T3 alone does not characterise them: a
+constant presentation also satisfies it.
 -/
 abbrev Presentation (S : Substrate) (α : Type) (n : ℕ) := Config α n → S
 

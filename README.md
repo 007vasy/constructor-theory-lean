@@ -13,9 +13,13 @@ Sources for the vocabulary:
   *Proceedings of the Royal Society A* 471 (2015), 20140540.
   [arXiv:1405.5563](https://arxiv.org/abs/1405.5563).
 
-This repository is milestone 1: the core vocabulary, the algebra of tasks, and
-the first theorems about possibility. It is not a reconstruction of quantum
-theory, and it does not yet treat information, locality, or no-signalling.
+The core is milestone 1: the core vocabulary, the algebra of tasks, and the
+first theorems about possibility. Later modules (listed under Layout) add toy
+treatments of information and cloning, finite distinguishability, and the three
+forbidden tasks. It is not a reconstruction of quantum theory, and it does not
+treat locality or no-signalling. Known gaps between definitions and the papers
+are recorded in [`docs/reviews/2026-12-gemini-adversarial.md`](docs/reviews/2026-12-gemini-adversarial.md)
+and machine-checked in `ConstructorTheory/Review/Counterexamples.lean`.
 Modelling choices, the split between theorems and hypotheses, and a proposal
 for milestone 2 are in [`NOTES.md`](NOTES.md).
 
@@ -23,8 +27,9 @@ for milestone 2 are in [`NOTES.md`](NOTES.md).
 
 - A substrate is a type of states. An attribute is a set of states. A task is a
   set of input-attribute to output-attribute pairs.
-- A constructor is a reusable witness that performs a task in the exact limit
-  of arbitrarily high accuracy. A task is possible when some constructor
+- A constructor is an abstract witness with a set of attribute pairs it
+  performs. Reusability and the exact limit of arbitrarily high accuracy are
+  the intended reading, not formalized conditions (see `NOTES.md`). A task is possible when some constructor
   performs it, and impossible otherwise.
 - Serial and parallel composition of tasks are defined. Associativity, units,
   transpose, subtasks, disjoint inputs, and the interchange law are proved.
@@ -85,6 +90,8 @@ Continuous integration (`.github/workflows/ci.yml`) runs the same build with
 | `ConstructorTheory/MagicSquare.lean` | Law 23, the Mermin–Peres magic square: no magic table, best pre-assigned win rate 8/9, the two-qubit Pauli square (rows +I, columns −I, compatible contexts). |
 | `ConstructorTheory/SpeedLimit.lean` | Finite distinguishability from quantum dynamics: orthogonal families in finite-dimensional subspaces, a speed limit 1 ≤ ⟨E⟩t, distinguishable steps ≤ ⟨E⟩T. |
 | `ConstructorTheory/IdenticalParticles.lean` | Identical particles: the swap task (labelled vs symmetric substrate) and Gibbs counting (4^N vs 4^N/C(2N,N) ≤ 2N+1). |
+| `ConstructorTheory/Swarm/ThirdTask.lean` | The third forbidden task (T3) as a principle on a theory, with the `Sym2` sanity check. Has no non-degeneracy clause yet. |
+| `ConstructorTheory/Review/Counterexamples.lean` | Machine-checked counterexamples from the December 2026 adversarial review: where definitions are weaker than their docs. |
 | `docs/formalisation-gap/` | The formalisation gap: Ben's thesis, catalogue of 22 classical laws that fail at the quantum level, the common pattern, q-number and constructor-theoretic restatements, method (Bartosz Naskręcki's harness), sources. |
 | `harness/` | Verifier for the formalisation gap: `run_checks.py` (Lean axiom audit, OK/FAIL rows to `results.tsv`) and `build_map.py` (table cross-checked against Lean). |
 | `labyrinth/` | The labyrinth map (Naskręcki's labyrinth-exploration, MIT): `knowledge.json`, `events.jsonl`, `sota.json`, `STATUS.md`, `lab.py`. |

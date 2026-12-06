@@ -12,7 +12,7 @@ public import Mathlib.Data.Fintype.Prod
 /-!
 # Models: consistency and independence
 
-Four constructor theories, used as sanity checks rather than as physics.
+Five constructor theories, used as sanity checks rather than as physics.
 
 * `omnipotent` can perform every task. Both composition principles hold.
 * `inert` can perform only the empty task. Both composition principles hold.

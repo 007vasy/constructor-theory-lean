@@ -18,8 +18,10 @@ tasks, in the vocabulary of `Basic` and `Possibility`.
    (pairwise-disjoint attributes) whose cloning task is possible. In the deterministic
    (classical) theory `functional`, *every* variable is an information variable
    (`functional_every_variable_info`). So that theory has no superinformation medium
-   (`functional_no_superinformation`). This is the formal shape of catalogue row 22:
-   "universal copying" is a theorem of classical physics. Quantum theory is, by
+   (`functional_no_superinformation`). This is the formal shape of catalogue row 22, with a
+   caveat: `functional` allows *every* map, including the irreversible `(s, t) ↦ (s, s)`, which
+   copies without using the blank or disjointness. Reversible (Hamiltonian) classical dynamics
+   is not modelled. Quantum theory is, by
    Deutsch–Marletto, a superinformation theory. That direction needs Hilbert-space models and
    is not proved here.
 2. **Conservation and the second law as impossibilities** (Marletto 2016, principle VIII and
@@ -60,7 +62,11 @@ def IsInfoVariable (Θ : Theory) {S : Substrate} (X : Set (Attribute S)) (b : At
   IsVariable X ∧ Θ.Possible (cloneTask X b)
 
 /-- A superinformation medium (simplified): two information variables whose union is a
-variable that is *not* an information variable. -/
+variable that is *not* an information variable.
+
+Simplifications (review, Dec 2026): one shared blank `b` is fixed outside the negation, so the
+union is only required to be unclonable onto *that* `b`; permutations, `b.Nonempty`, and
+`X.Nontrivial` are not required. -/
 def IsSuperinformationMedium (Θ : Theory) (S : Substrate) : Prop :=
   ∃ (X Y : Set (Attribute S)) (b : Attribute S),
     IsInfoVariable Θ X b ∧ IsInfoVariable Θ Y b ∧ IsVariable (X ∪ Y) ∧

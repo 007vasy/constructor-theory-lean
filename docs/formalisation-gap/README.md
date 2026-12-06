@@ -13,7 +13,7 @@ participant), with Sam Kuypers' drop-of-water essay as the worked example.
 - `CATALOGUE.md`: 23 classical laws (row 23: Mermin–Peres magic square), each with regime, replacement, failed assumption and tags
 - `PATTERN.md`: the six breakdown patterns, the single underlying reason, Kuypers' droplet, and the constructor-theory reading
 - `SOURCES.md`: links and references
-- Lean: `ConstructorTheory/FormalisationGap.lean`, `ConstructorTheory/QNumber.lean`, `ConstructorTheory/CTRestatement.lean` `ConstructorTheory/ClosingTheGap.lean`, `MagicSquare.lean`, `SpeedLimit.lean` and `IdenticalParticles.lean` (no `sorry`, no new axioms)
+- Lean: `ConstructorTheory/FormalisationGap.lean`, `ConstructorTheory/QNumber.lean`, `ConstructorTheory/CTRestatement.lean` `ConstructorTheory/ClosingTheGap.lean`, `MagicSquare.lean`, `SpeedLimit.lean`, `IdenticalParticles.lean` and `NullCone.lean` (no `sorry`, no new axioms)
 - Harness: `harness/` (`build_map.py`, `run_checks.py`, `results.tsv`) and the map in `labyrinth/` (`knowledge.json`, `events.jsonl`, `sota.json`, `STATUS.md`)
 
 Run it with `lake build && python3 harness/run_checks.py --note "what I tried"`.

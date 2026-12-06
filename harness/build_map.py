@@ -143,6 +143,17 @@ LEAN_THEOREMS = [
      "m successive orthogonal states along a trajectory within time T force m <= <E> T (FD per action, derived)."),
     ("th.plus-flips", "SpeedLimit.plus_flips", "The speed limit is not vacuous",
      "|+> on levels (0,1) is orthogonal to itself at t = pi with <E> = 1/2."),
+    # Null-cone causal diamond (ConstructorTheory/NullCone.lean; Chandrasekaran arXiv:2611.34924v3)
+    ("th.nc-fd-of-finitedim", "NullConeDiamond.fd", "L-NC1 from finite-dimensional clock shells",
+     "If every clock shell 1[0,l](u*) of a diamond is finite-dimensional (assumed: (5.44c)), FD holds with the clock reading as the resource."),
+    ("th.nc-gluing-core", "finite_of_eventually_pos", "Gluing core of the section 5.3 finiteness proof",
+     "If partial sums over finite sets of intermediate states are eventually positive (cut-independence + Z[X] > 0) and, for an infinite basis, cofinal partial sums are <= 0 (cycle construction), the basis is finite."),
+    ("th.nc-glued-fd", "GluedDiamond.fd", "L-NC1 from the gluing inputs",
+     "A diamond with the section 5.3 gluing data (both physics inputs as structure fields) has finite-dimensional clock shells and satisfies FD."),
+    ("th.nc-trace-count", "card_le_of_trace_bound", "Count of distinguishable states from a trace bound",
+     "A weight >= c > 0 on unit vectors of W with total weight <= Z on every orthonormal family in W bounds every orthonormal family in W by Z/c (d_D <= e^{s*} Z_{D,1})."),
+    ("th.nc-standin-not-fd", "infShell_not_fd", "An infinite-dimensional stand-in violates FD",
+     "With every clock shell equal to l2(N), the basis vectors at clock reading 0 are perfectly distinguishable and infinitely many (stand-in, not the JT space)."),
     # Identical particles (ConstructorTheory/IdenticalParticles.lean)
     ("th.labelled-swap", "IdenticalParticles.labelled_swap_possible", "Labelled particles: swap is distinguishable",
      "On alpha x alpha, (x,y) and (y,x) with x != y can be told apart."),
@@ -178,6 +189,9 @@ LEAN_FILE = {
     **{n: "ConstructorTheory/SpeedLimit.lean" for n in (
         "SpeedLimit.orthogonal_family_finite", "SpeedLimit.speed_limit",
         "SpeedLimit.orthogonal_steps_le", "SpeedLimit.plus_flips")},
+    **{n: "ConstructorTheory/NullCone.lean" for n in (
+        "NullConeDiamond.fd", "finite_of_eventually_pos", "GluedDiamond.fd",
+        "card_le_of_trace_bound", "infShell_not_fd")},
     **{n: "ConstructorTheory/IdenticalParticles.lean" for n in (
         "IdenticalParticles.labelled_swap_possible", "IdenticalParticles.identical_swap_impossible",
         "IdenticalParticles.labelled_mixing", "IdenticalParticles.gibbs_mixing_ratio",

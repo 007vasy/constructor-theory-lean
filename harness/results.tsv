@@ -101,3 +101,54 @@ timestamp	commit	item	status	axioms	note
 2026-11-22T08:57:42Z	9a191bbc5c78	th.labelled-mixing	OK	propext	standard axioms only | law 23 magic square, speed limit, identical particles
 2026-11-22T08:57:42Z	9a191bbc5c78	th.gibbs-ratio	OK	Classical.choice,Quot.sound,propext	standard axioms only | law 23 magic square, speed limit, identical particles
 2026-11-22T08:57:42Z	9a191bbc5c78	th.gibbs-bounds	OK	Classical.choice,Quot.sound,propext	standard axioms only | law 23 magic square, speed limit, identical particles
+2026-12-06T08:13:35Z	de5db0fabe66	table-vs-lean	OK	-	Python table == Lean catalogue | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.catalogue-counts	OK	propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.no-continuum-iv	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.droplet	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.distinguish	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.distinguish-converse	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.pauli-noncommute	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.no-joint-sharp	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.classical-copying	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.no-superinformation	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.conservation-impossible	OK	none	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.second-law-impotence	OK	propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.ct-irreversibility	OK	propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.ct-irreversibility-example	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.breakdown-exact	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.fd-no-continuum	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.fd-iff-discrete	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.continuum-violates-fd	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.ladder-fd	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.no-cloning	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.qclone-impossible	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.qubit-basis-clone	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.qubit-rotated-clone	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.qubit-nonorth	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.copying-law-breaks	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.qubit-superinformation	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.planck-ceiling	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.planck-freeze	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.no-magic-table	OK	Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.no-magic-table-bool	OK	propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.magic-le-eight	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.magic-eq-eight	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.magic-rate	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.magic-rows	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.magic-cols	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.magic-row-commute	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.magic-col-commute	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.orth-family-finite	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.speed-limit	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.orth-steps	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.plus-flips	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.nc-fd-of-finitedim	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.nc-gluing-core	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.nc-glued-fd	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.nc-trace-count	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.nc-standin-not-fd	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.labelled-swap	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.identical-swap	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.labelled-mixing	OK	propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.gibbs-ratio	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon
+2026-12-06T08:13:35Z	de5db0fabe66	th.gibbs-bounds	OK	Classical.choice,Quot.sound,propext	standard axioms only | null-cone v3 retry with Gemini 4 Neon

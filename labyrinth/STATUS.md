@@ -1,6 +1,6 @@
 # Labyrinth status
 
-Generated 2026-11-22T08:57:43Z by `labyrinth/lab.py build`. Do not edit by hand.
+Generated 2026-12-06T08:13:36Z by `labyrinth/lab.py build`. Do not edit by hand.
 
 
 ## Conjectures (22)
@@ -75,7 +75,7 @@ Generated 2026-11-22T08:57:43Z by `labyrinth/lab.py build`. Do not edit by hand.
 - **'Two forbidden tasks' is complete** [`x.two-tasks-complete`, refuted] Claim: every catalogue law fails at a forbidden copy/sharpening (a) or a forbidden fine distinction (b).
 - **FD follows from superinformation alone** [`x.fd-from-superinformation`, refuted] Claim: task (b) reduces to task (a).
 
-## Recent events (13 total)
+## Recent events (14 total)
 
 - 2026-11-22T03:10 · documented · Catalogue of 22 classical laws that fail at the quantum level, each with its failed assumption (backfilled)
 - 2026-11-22T03:12 · proposed · Six breakdown patterns P1-P6 proposed as the common cause (backfilled)
@@ -90,3 +90,4 @@ Generated 2026-11-22T08:57:43Z by `labyrinth/lab.py build`. Do not edit by hand.
 - 2026-11-22T04:27 · monitor · run_checks at local: 14/14 OK (CT restatements + CTRestatement.lean, box)
 - 2026-11-22T06:58 · monitor · run_checks at 6321c67fe6d6: 28/28 OK (closing the gap: FD, breakdown schema, qubit superinformation, Planck factor)
 - 2026-11-22T08:57 · monitor · run_checks at 9a191bbc5c78: 46/46 OK (law 23 magic square, speed limit, identical particles)
+- 2026-12-06T08:13 · monitor · run_checks at de5db0fabe66: 51/51 OK (null-cone v3 retry with Gemini 4 Neon)

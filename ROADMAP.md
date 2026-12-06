@@ -103,58 +103,77 @@ quantum speed limit, constant 1 (`SpeedLimit.lean`); identical-particle refutati
 - Sharp Margolus–Levitin constant π/2.
 - A cost-valued (quantitative) possibility predicate, for rates and coefficients.
 
-## Candidate law from gravity: finite distinguishability of a bounded causal diamond (opened 27 Nov 2026)
+## Candidate law from gravity: finite distinguishability of a bounded causal diamond (opened 27 Nov 2026, retried 6 Dec 2026)
 
 Source: Venkatesa Chandrasekaran, *An algebraic quantization of gravity from the null cone*,
-[arXiv:2611.34924](https://arxiv.org/abs/2611.34924) (23 Nov 2026). Full CT restatement:
-[`docs/reformulations/null-cone-quantization-CT.md`](docs/reformulations/null-cone-quantization-CT.md).
-**Depends on PR #6** (branch `next-steps`: `SpeedLimit.lean`, `orthogonal_family_finite`), which is
-not yet on `main`.
+[arXiv:2611.34924](https://arxiv.org/abs/2611.34924). **Now read in v3** (revised 3 Dec 2026,
+115 pp); equation numbers below are v3. Current note:
+[`docs/reformulations/null-cone-quantization-CT-v2.md`](docs/reformulations/null-cone-quantization-CT-v2.md)
+(the 27 Nov note, [`null-cone-quantization-CT.md`](docs/reformulations/null-cone-quantization-CT.md),
+used v1 numbering and is kept for history; v2 §8 maps its numbers to v3). Lean:
+[`ConstructorTheory/NullCone.lean`](ConstructorTheory/NullCone.lean), in the root import and in the
+harness.
 
-- **Candidate law L-NC1.** For a macroscopic causal diamond `D` whose gravitational clock reading
-  is at most `ℓ` (in D&M terms: whose light-ray timer has halted by a timer of class `C_ℓ`),
-  perfectly distinguishing infinitely many attributes is impossible.
-  - Paper: `H_D = 1[0,ℓ(D)](ū*) H_ω` ((5.1)–(5.2)) is finite-dimensional ((5.38)–(5.39c), §5.2,
-    App. D.2). The area spectrum is discrete (5.40) and bounded by `A ≤ 4πℓ(D)²/(1−ε)²` (5.21d).
-  - Scope: only around a smooth background, with `ℓ_P ≪ Δu ≪ d ≪ b ≪ R_c` (5.26). Footnote 22
-    extends this only to shorter clock intervals.
-- **Ties to forbidden task (b) / `SpeedLimit.lean`.** `orthogonal_family_finite` proves FD *given*
-  a finite-dimensional bounded subspace, and flags that proviso as an assumption about the
-  Hamiltonian. L-NC1 **would conditionally discharge** the proviso, with size (a duration) as the
-  resource instead of energy. The conditions: the one-loop input (5.27)–(5.29), the heuristic step
-  (footnote 18), and a fixed `ω` (footnote 20).
-- **Assumed by the paper (not proved).**
-  - Diffeomorphism invariance of the path integral: amplitudes must not depend on where, or
-    whether, a cut is made (abstract, Fig. 28, (4.29), App. E axiom 1). This is the most
-    CT-friendly input: a timeless consistency condition on composition.
-  - 4D vacuum GR only (3.19), so no matter.
-  - A chosen Gaussian state (4.7) and a chosen pure extension `ω` (4.16). This is a question of
-    reference-state / representation dependence.
-- **Not proved in general.** An explicit bound `dim H_D ≲ exp(πℓ²/((1−ε)²ℓ_P²))`. The paper has it
-  only asymptotically, for large black-hole interiors ((5.64), footnote 24), plus a one-loop
-  per-area bound (D.46c). It stays a conjecture: L-NC2.
-- **Variation test.** In 2D JT gravity, a bounded diamond has infinitely many orthogonal states
-  ((2.14)–(2.17)). FD therefore needs 4D shear–focusing.
-- **Lean target.** The statements are written out in the doc (§7). They were type-checked without
-  `sorry` in a scratch build, against verbatim copies of `FDOn` and `orthogonal_family_finite`:
-  - `NullConeDiamond.fd`, i.e. `FDOn` from a `finiteDim` hypothesis;
-  - `jt_not_fd`, i.e. FD fails for an ℓ²(ℕ) stand-in.
-
-  Move them into the repo once PR #6 merges. All the physics sits in the `finiteDim` hypothesis.
+- **Candidate law L-NC1.** For a macroscopic 4D vacuum causal diamond whose gravitational clock
+  reading is at most `ℓ`, perfectly distinguishing infinitely many attributes is impossible.
+  - Paper: `H_D = 1[0,ℓ(D)](ū*) H_ω` ((5.6)–(5.7)) is finite-dimensional (§5.3, (5.44c)). The area
+    is bounded by `4πℓ(D)²/(1−ε)²` (5.26d). Regime `ℓ_P ≪ Δu ≪ d ≪ b ≪ R_c` (5.31); footnote 27
+    extends to shorter clock intervals.
+- **Status: a sharper reframing, not a derivation.** Blocked on (1) a task-level counterpart of
+  focusing that does not just postulate L-NC1, and (2) a task-level replacement for the numerical
+  half of §5.3 (focusing bounds only area; at fixed area the Fock space is still
+  infinite-dimensional).
+  - App. E does not give finiteness on its own: condition 5 on the diamond's cut reduces to
+    `Tr 1_{H_D} < ∞` (cf. (E.17)).
+  - The §5.3 proof is formalised as a skeleton: closed-cut gluing with a positive uncut amplitude
+    (`glue_pos`) plus the cycle construction (`cycles`) ⇒ finite basis ⇒ FD
+    (`finite_of_eventually_pos`, `GluedDiamond.fd`).
+  - The closed-cut gluing step is a trace over `H_D`, which (4.52)–(4.53) do not cover. Read with a
+    finite uncut normalisation it is equivalent to the conclusion; read as "eventually positive"
+    (limit possibly `+∞`, or normalised) it is an extra axiom, and the sign argument is then
+    genuinely needed.
+  - Count: `d_D ≤ e^{s*} Z_{D,1}` with `s* = πℓ²/(G_Nħ(1−ε)²)` ((5.35a)–(5.35c), (5.44b);
+    `card_le_of_trace_bound`). `Z_{D,1}` is bounded only asymptotically for large Schwarzschild
+    black holes ((5.63), (5.67)), so no explicit `N(ℓ)`. One-loop lead via (D.47)–(D.49): v2 note §7.
+- **Ties to forbidden task (b) / `SpeedLimit.lean`.** `NullConeDiamond.fd` discharges the
+  finite-dimensionality proviso of `orthogonal_family_finite` from a `finiteDim` hypothesis, and
+  `GluedDiamond.fd` from the two §5.3 inputs, with clock reading (size) as the resource.
+- **Inputs (v3).** Cut-independence (App. E cond. 1; the most CT-friendly input, but used as an
+  equality of real amplitudes). 4D focusing `Ξ ≥ 0` (3.26c), area bound (5.26d), boost weight
+  (5.28b), (5.35c). One-loop two-point function ((5.31)–(5.34), (5.41a)–(5.42b); App. F.3 at finite
+  `G_N`). Representation
+  choices left open in v3: `ω` (fn 25, §7.1) and the clock ordering (§7.3). Self-adjointness of
+  the clock (§7.2: "remains to be done").
+- **Variation test.** In JT gravity a bounded diamond has infinitely many orthogonal states
+  ((2.14a)–(2.14c), (2.17b)). In Lean only an ℓ²(ℕ) stand-in is used (`infShell_not_fd`).
+- **Timers.** The light-ray clock is not a D&M timer (not isolated, not a running constructor, no
+  static halt attribute in finite dimension). L-NC1 can be stated only relative to an external,
+  approximate reference timer (v2 note §5).
 
 ### Retry with a future model (null-cone CT reformulation)
 
-Redo the CT reformulation and the Lean formalization above with a stronger model. This pass could
-not do the following:
-- re-verify every equation reference against the typeset PDF (the review spot-checked about 30
-  and found them correct);
-- derive §5.2 finiteness from CT principles instead of translating it. The natural starting point
-  is the paper's axiomatic Lorentzian formulation (App. E: E.1–E.5, the Euclidean equivalence in
-  E.2, and the realisation in E.3, which uses `d_D < ∞` (E.17));
-- find a non-asymptotic explicit bound on `dim H_D`. (5.21d) bounds only the area;
-- replace the ℓ²(ℕ) stand-in with the actual JT space `L²([0,ℓ]) ⊗ H_φ` (2.13c);
-- connect L-NC1 to the timer vocabulary below (a light-ray timer as a `Timer` instance);
-- extend to matter, to test whether anything follows for the Marletto–Vedral witness or BMV rates.
+**Retried 6 Dec 2026 with Gemini 4 Neon (High) as a second model family** (Antigravity CLI; three
+rounds: derivation attempt, self-attack, review). Outcome: v2 note and `NullCone.lean` above.
+
+Done in this retry:
+- re-based every reference on arXiv v3 and checked each cited label against the v3 text; mapped
+  the 27 Nov v1 numbers (v2 note §8);
+- tried the derivation from App. E: it is circular for the diamond (see above);
+- isolated the logical skeleton of §5.3 and found the closed-cut gluing gap;
+- reduced the explicit bound to one number: `d_D ≤ e^{s*} Z_{D,1}`;
+- moved the Lean into the repo (it now compiles, with full proofs, and the harness passes);
+- tested the light-ray clock against D&M timers and recorded why it is not one.
+
+Still open:
+- a task-level principle that does the work of focusing without postulating L-NC1 (blocker 1);
+- a task-level replacement for the numerical half of §5.3 (closed-cut convergence, signed
+  observable, boost weight and correlator), since focusing bounds only area (blocker 2);
+- whether the closed-cut gluing postulate follows from the paper's axioms (cf. v3 §7.3–7.4);
+- a non-asymptotic bound on `Z_{D,1}` (v3 has only large-Schwarzschild (5.63), (5.67), (5.69)),
+  hence an explicit `N(ℓ)`; the one-loop lead from (D.47)–(D.49) (v2 note §7) needs checking;
+- representation independence (`ω`, clock ordering);
+- replace the ℓ²(ℕ) stand-in by the JT shells (2.13c) and family (2.14a)–(2.14c);
+- matter, and anything for the Marletto–Vedral witness or BMV rates (v3 is vacuum gravity).
 
 ## Candidate milestone: constructor theory of time (timers, null constructors)
 
@@ -165,8 +184,8 @@ full (arXiv v3, §§1–9).
 
 This replaces the earlier one-paragraph mention under "Related". It is a better constructor-theoretic
 sequel than M3 or M4, because it uses only the milestone 1 vocabulary. It is also the bridge that
-lets L-NC1 measure diamond size as a *duration*: see §5 of the null-cone doc, which maps the
-light-ray clock (3.27), with `Ξ ≥ 0` (3.26c), onto D&M timers.
+was hoped to let L-NC1 measure diamond size as a *duration*. The 6 Dec retry found that the
+light-ray clock (3.27) is not a D&M timer; see §5 of the v2 null-cone note.
 
 - **Provable now from the repo** (the null-task lemma was checked in a scratch build).
   - D&M §5's argument that the null task is possible. Under `SerialCompositionPrinciple`, if

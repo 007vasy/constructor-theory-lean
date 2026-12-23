@@ -156,12 +156,40 @@ not do the following:
 - connect L-NC1 to the timer vocabulary below (a light-ray timer as a `Timer` instance);
 - extend to matter, to test whether anything follows for the Marletto–Vedral witness or BMV rates.
 
-## Candidate milestone: constructor theory of time (timers, null constructors)
+## Chiara Marletto's constructor theory papers (completed on branch `marletto-ct-papers-lean`, 24 Dec 2026)
+
+Formalization of Chiara Marletto's constructor theory papers under `ConstructorTheory/Marletto/`,
+building directly on milestone 1 (`Basic.lean`, `Algebra.lean`, `Possibility.lean`). Full
+per-declaration mapping, exclusions, and axiom audit live in
+[`docs/marletto-papers/MAPPING.md`](docs/marletto-papers/MAPPING.md).
+
+- **12 included CT papers formalized** (zero errors, zero warnings, zero `sorry`, 89 `#print axioms`
+  checks clean):
+  - Core CT: `Information.lean` (`1405.5563`), `Life.lean` (`1407.0681`),
+    `Probability.lean` (`1507.03287`), `Thermodynamics.lean` (`1608.02625`),
+    `Time.lean` (`2505.08692`).
+  - Applied CT & tests: `QuantiseEverything.lean` (`1703.04325`),
+    `WitnessBeyondQT.lean` (`2003.07974`), `WorkExtraction.lean` (`2009.04588`),
+    `Irreversibility.lean` (`2009.14649`), `SzilardErasure.lean` (`2205.11310`),
+    `LocalityBMV.lean` (`2411.01285`), `TestsOfCT.lean` (`2606.07352`).
+- **Excluded candidate**: `1707.06036` (proof is purely QM density-operator separability; its
+  CTI formulation is `2003.07974`). Root dependency `1210.7439` (solo Deutsch) remains in
+  milestone 1.
+- **Open follow-ups**: infinite ensemble limit topology for `1405.5563` / `1507.03287`,
+  substrate-embodied constructors for `2505.08692` §5, and continuum/metric accuracy limits
+  (shared with the cost-valued possibility predicate in "Closing the gap").
+
+## Candidate milestone: constructor theory of time (timers, null constructors) — core formalized
 
 David Deutsch and Chiara Marletto, *Constructor theory of time*,
 [arXiv:2505.08692](https://arxiv.org/abs/2505.08692) (v1 13 May 2025; v3 June 2026), published 11
 November 2026 as [J. Phys. Commun. 10 115003](https://doi.org/10.1088/2399-6528/aebd39). Read in
-full (arXiv v3, §§1–9).
+full (arXiv v3, §§1–9). **Core definitions and theorems now formalized in
+`ConstructorTheory/Marletto/Time.lean`** (uniform vs. pointwise possibility with separating
+countermodel, isolation/staticity, null task possibility, `Timer`/`TimerFamily`,
+`SameDuration` equivalence, `ShorterDuration` irreflexivity/asymmetry, `identical_timers_synchrony`,
+and `dynamics_rate_unique`). Remaining open items: Poincaré-recurrence approximate toy model
+(fn. 3) and connecting L-NC1's light-ray timer to `Timer`.
 
 This replaces the earlier one-paragraph mention under "Related". It is a better constructor-theoretic
 sequel than M3 or M4, because it uses only the milestone 1 vocabulary. It is also the bridge that
